@@ -6,6 +6,13 @@ namespace CSProject2
 {
     internal class PrintScreen
     {
+        //문장 한줄일지도? 몰?름
+        //저장하는 공간! 을 만드는 방법!
+        //뭘 저장하려고 하는지/ 뭇근 이름으로 부를 것 인지
+        //   자료의 형태
+        //    자료형
+        static string? 이름;
+
         //프로그래밍에서 이름을 지을때에
         //띄어쓰기가 안되니까 대신 => _를 쓰거나
         //스페이스로 띄어쓰기를 하는 게 아니라 => Shift로 띄어쓰기를 한다!
@@ -29,7 +36,7 @@ namespace CSProject2
             //제어판에 글을 한 줄 적다
             //         의
             //         .
-            //몬스터.공격(대상)
+            //몬스터.공격(대상)                                             
             녹색();
             Console.WriteLine("=================================");
             노랑();
@@ -41,8 +48,37 @@ namespace CSProject2
             Console.WriteLine("GAME          ");
             녹색();
             Console.WriteLine("=================================");
+
+            //Script : 대본 (콤퓨타)
+            //만들고 있는 친구의 기준으로 생각하기!
+            //WriteLine : 한줄 쓰기 (컴퓨터가)
+            //ReadLine : 한줄 읽기 (컴퓨터가)
+            //컴퓨터는 "사용자가 쓴 글"을 읽는 거니까!
+            //내가 쓴 글은 언제나 존재하는가? 언제 썼지?
+            //ReadLine에 도착하면 => 글을 쓸 수 있도록 컴퓨터가 입력 권한을 준다!
+            노랑();
+            Console.WriteLine("당신의 이름 : ");
+            Console.Write("아아, 좋은 이름이네요.");
+            Console.Write("[이름]라고 부르면 될까요?");
+            입력창색깔();
+            이름 = Console.ReadLine();
+            색깔초기화();
+
+            //당신의 이름을 [이름](으)로 해도 괜찮겠습니까?
+            Console.WriteLine(이름);
+
         }
 
+        static void 색깔초기화()
+        {
+            Console.ResetColor();
+        }
+
+        static void 입력창색깔()
+        {
+            Console.BackgroundColor = ConsoleColor.White;
+            Console.ForegroundColor = ConsoleColor.Black;
+        }
         static void 녹색()
         {
             Console.ForegroundColor = ConsoleColor.DarkGreen;
