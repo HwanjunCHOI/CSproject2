@@ -4,101 +4,302 @@ using System.Text;
 
 namespace CSProject2
 {
-    internal class PrintScreen
-    {
-        //문장 한줄일지도? 몰?름
-        //저장하는 공간! 을 만드는 방법!
-        //뭘 저장하려고 하는지/ 뭇근 이름으로 부를 것 인지
-        //   자료의 형태
-        //    자료형
-        static string? 이름;
+	internal class PrintScreen
+	{
+		//문장 한줄일지도? 몰?름
+		//저장하는 공간! 을 만드는 방법!
+		//뭘 저장하려고 하는지/ 무슨 이름으로 부를 것인지
+		//   자료의 형태
+		//	  자료형
+		static string? 이름; //멤버 변수
+		static string? 클래스;
 
-        //프로그래밍에서 이름을 지을때에
-        //띄어쓰기가 안되니까 대신 => _를 쓰거나
-        //스페이스로 띄어쓰기를 하는 게 아니라 => Shift로 띄어쓰기를 한다!
-        //캐릭터생성
-        //캐릭터쌩성? 대문자가 안돼..
-        //캐릭터_생성
-        //마우스를 올리면 진명이 나옴 => 얘를 사용하려면 진명이 있어야 함
-        //public   :  공공의   << 누구든지 나에게 부탁할 수 있다!
-        //pirvate  :  개인적인 << 남이 나한테 감히 명령으로 할 수 없는 것
-        //            모든 기능에 기본 탑재!
-        public static void ShowTitle()
-        {
-            //background: 배경
-            //배경 색깔!
-            //Foreground : 앞면 => 글자
-            //콘솔의          배경색상은 콘솔색상에        
-            Console.ForegroundColor = ConsoleColor.White;
-            //console => 제어판
-            //write => 글을 적다
-            //Line => 한 줄
-            //제어판에 글을 한 줄 적다
-            //         의
-            //         .
-            //몬스터.공격(대상)                                             
-            녹색();
-            Console.WriteLine("=================================");
-            노랑();
-            //한줄 : Line => 없애보기!
-            Console.Write("          MY");
-            빨강();
-            Console.Write("FIRST");
-            파랑();
-            Console.WriteLine("GAME          ");
-            녹색();
-            Console.WriteLine("=================================");
+		//프로그래밍에서 이름을 지을 때에
+		//띄어쓰기가 안되니까 대신 => _를 쓰거나 
+		//스페이스로 띄어쓰기를 하는 게 아니라 => Shift로 띄어쓰기를 한다!
+		//캐릭터생성
+		//캐릭터쌩성? 대문자가 안돼..
+		//캐릭터_생성
+		//마우스를 올리면 진명이 나옴 => 얘를 사용하려면 진명이 있어야 함!
+		//public  : 공공의   << 누구든지 나에게 부탁할 수 있다!
+		//private : 개인적인 << 남이 나한테 감히 명령으로 할 수 없는 것
+		//			모든 기능에 기본 탑재!
+		public static void ShowTitle()
+		{
+			//Background : 배경
+			//배경 색깔!
+			//Foreground : 앞면 => 글자
+			//콘솔의        앞면색상은 콘솔색상에
+			//Console => 제어판
+			//Write => 글을 적다
+			//Line => 한 줄
+			//제어판에 글을 한 줄 적다
+			//		의
+			//		.
+			//몬스터.공격(대상) 몬스터의 공격!
+			녹색();
+			Console.WriteLine("==============================");
+			노랑();
+			//한 줄 : Line => 없애보기!
+			Console.Write	 ("         MY ");
+			빨강();
+			Console.Write	 ("FIRST ");
+			파랑();
+			Console.WriteLine("GAME        ");
+			녹색();
+			Console.WriteLine("==============================");
+			색깔초기화();
 
-            //Script : 대본 (콤퓨타)
-            //만들고 있는 친구의 기준으로 생각하기!
-            //WriteLine : 한줄 쓰기 (컴퓨터가)
-            //ReadLine : 한줄 읽기 (컴퓨터가)
-            //컴퓨터는 "사용자가 쓴 글"을 읽는 거니까!
-            //내가 쓴 글은 언제나 존재하는가? 언제 썼지?
-            //ReadLine에 도착하면 => 글을 쓸 수 있도록 컴퓨터가 입력 권한을 준다!
-            노랑();
-            Console.WriteLine("당신의 이름 : ");
-            Console.Write("아아, 좋은 이름이네요.");
-            Console.Write("[이름]라고 부르면 될까요?");
-            입력창색깔();
-            이름 = Console.ReadLine();
-            색깔초기화();
+			// 스타크래프트 닉네임 => 바코드
+			// Il|: IlIlIll1
+			// ㅇoO0
+			// 이런 거 전부 구분해주는 폰트 : Consolas
+			// 
+			int select = 1;
 
-            //당신의 이름을 [이름](으)로 해도 괜찮겠습니까?
-            Console.WriteLine(이름);
 
-        }
+			//					escape sequence (그냥 글자가 아님!)
+			//					\n : New Line (엔터)
+			//					\b : Backspace (하나 지우기)
+			//					\t : Tab (탭)
+			//					\a : Alert (경고음)
+			//					\' \" \\ : 프로그래밍에서 사용하는 기호를 글자로 쓰고 싶을 때
+			//select가 0번이라면 시작하기에 불이 들어옴
+			//조건을 넣어주기! select가 0번이라면 => 예 / 아니오
+			//					    명제           참    거짓
+			// 수의 범위
+			// 크다			초과		A > B	>
+			// 크거나 같다	이상		A ≥ B	>=
+			// 같다					A = B	==
+			// 작거나 같다	이하		A ≤ B	<=
+			// 작다			미만		A < B	<
+			// 같지 않다				A ≠ B	!=
+			// not equal			not		!
+			반짝한줄("[          시작하기          ]", select, 0);
+			반짝한줄("[          환경설정          ]", select, 1);
+			반짝한줄("[          게임종료          ]", select, 2);
 
-        static void 색깔초기화()
-        {
-            Console.ResetColor();
-        }
+			//Script : 대본 (콤푸타)
+			//만들고 있는 친구의 기준으로 생각하기!
+			//WriteLine : 한줄 쓰기 (컴퓨터가)
+			//ReadLine : 한줄 읽기 (컴퓨터가)
+			//컴퓨터는 "사용자가 쓴 글"을 읽는 거니까!
+			//내가 쓴 글은 언제나 존재하는가? 언제 썼지?
+			//ReadLine에 도착하면 => 글을 쓸 수 있도록 컴퓨터가 입력 권한을 준다!
+			//버그
+			//~~했어야 했는데 ~~됐어 => 논리 오류 => 컴퓨터는 알바임?
+			//버그가 나서 게임이 컴파일이 안됨 => 빨간 줄 => 구문 오류 => Syntax Error
+			//												문제일까? => 요즘은 다 찾아줌
+			//결과물을 안 받는다고 문제가 생기지는.. 애매함
+			//구문 오류는 X
+			//논리 오류는 가능성 있음
+			인풋키보드();
+			이름   = 정보입력("당신의 이름을 입력해주세요");
+			클래스 = 정보입력("당신은 어떤 클래스인가요");
 
-        static void 입력창색깔()
-        {
-            Console.BackgroundColor = ConsoleColor.White;
-            Console.ForegroundColor = ConsoleColor.Black;
-        }
-        static void 녹색()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkGreen;
-        }
-        static void 노랑()
+			//프로그래머들은요 같은 작업이 2번 이상 반복되면 경기를 일으키고 실신을 함
+			//아아, 좋은 이름이네요. [이름]라고 부르면 될까요?
+			Console.WriteLine(클래스);
+		}
 
-        {
-            Console.ForegroundColor = ConsoleColor.Yellow;
-        }
+		//자료형 : 어차피 컴퓨터 안에 있는 모든 것은 0과 1일 거고
+		//		  0과 1의 뭉치를 어떻게 읽을 건지 선택한다
+		//		  bool byte short int long float double string => 기본자료형!
+		//		  이것 말고도 저희가 직접 만든 웬만한 모든 것들은 자료형으로 쓸 수 있습니다
+		//		  개념을 만들어 놓는 것들 enum class struct 
+		//		  내부 요소를 제가 설명해놓는 모든 것들은 => 자료형으로 저장할 수 있습니다
+		//		  함수도 자료형으로 저장할 수 있음
 
-        static void 빨강()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-        }
+		//나열하다! enumerate
+		//컴퓨터는 숫자로 읽고, 나는 글자로 읽을 수 있도록
+		//글자를 숫자에 매핑해놓은 것!
+		enum 조작키
+		{
+			//enum에서 0부터시작하니까 많은 분들이 마이너스를 신경 안쓰시는데
+			//enum은 int자료형이랑 똑같다! -2147483648 ~ 2146483647
+			//가끔씩은 -1이 "문제 생김"이라고 표현하는 곳들도 많아요!
+			_지정되지않은키 = -1,
+			//컴퓨터가 봤을 때에는 숫자 x 45도 하면 각도가 됨!
+			//인간은 그냥 글자 봄 => 양쪽이 모두 이득이다
+			우, 우상, 상, 좌상, 좌, 좌하, 하, 우하,
+			_방향키개수,
 
-        static void 파랑()
-        {
-            Console.ForegroundColor = ConsoleColor.Blue;
-        }
-    }
+			_시스템키시작 = 1000, //enum은 숫자를 할당하는 거니까 여러분들이 직접 쓸 수도 있어요!
+			확인, 취소, 
+			메뉴,
+			_시스템키끝,
+			_시스템키개수 = _시스템키끝 - _시스템키시작 - 1, // 그냥 얘네들 전부 숫자니까 계산도 돼요!
+		}
+
+		//키를 눌렀을 때에 모든 키를 다 쓸 수 있는 건 아니고!
+		//정해져 있는 키 중에 하나를 누를 거죠!
+		//키를 받아서 구분해보기!
+		static void 인풋키보드()
+		{
+			ConsoleKeyInfo 입력한키;
+			입력한키 = Console.ReadKey();
+			//입력한키안에 정보가 들어있어요!
+			//입력한 키에 따라서 다른 행동을 할 수 있도록!
+			//변경할 수 있도록 하기!
+			//야구에서는 포지션이 있어요!
+			//타자 <-> 투수 => 왼손이냐 오른손이냐가 좀 중요함!
+			//상황에 따라서 타석을 바꾸는 경우
+			//스위치 히터라고 합니다!
+			//switch
+			//머리통(조건)
+			//{
+			//	몸통
+			//}
+			//상황 => Case
+
+			조작키 결과;
+
+			//키 -> 어떤 기능에 해당하는지 연결했음!
+			//A  -> B 연결하는 것 자체를 뭐라고 부르는지 아시나요?
+			//매핑
+			//키 매핑
+			//switch(입력한키.Key)
+			//{
+			//	case ConsoleKey.UpArrow or ConsoleKey.W:
+			//		결과 = 조작키.상;
+			//		break;
+			//	case ConsoleKey.DownArrow or ConsoleKey.S:
+			//		결과 = 조작키.하;
+			//		break;
+			//	case ConsoleKey.LeftArrow or ConsoleKey.A:
+			//		결과 = 조작키.좌;
+			//		break;
+			//	case ConsoleKey.RightArrow or ConsoleKey.D:
+			//		결과 = 조작키.우;
+			//		break;
+			//	//				 	 또는!
+			//	case ConsoleKey.Enter or ConsoleKey.Spacebar or ConsoleKey.Tab or ConsoleKey.Z:
+			//		결과 = 조작키.확인;
+			//		break;//각 케이스마다 브레이크를 밟아주셔야 다음칸으로 넘어가지 않아요!
+
+			//	case ConsoleKey.Escape:
+			//		결과 = 조작키.메뉴;
+			//		break;
+
+			//	case ConsoleKey.X:
+			//		결과 = 조작키.취소;
+			//		break;
+			//}
+
+			결과 = (입력한키.Key) switch
+			{
+				//				  또는!
+				ConsoleKey.UpArrow or ConsoleKey.W											=> 조작키.상,
+				ConsoleKey.DownArrow or ConsoleKey.S										=> 조작키.하,
+				ConsoleKey.LeftArrow or ConsoleKey.A										=> 조작키.좌,
+				ConsoleKey.RightArrow or ConsoleKey.D										=> 조작키.우,
+				ConsoleKey.Enter or ConsoleKey.Spacebar or ConsoleKey.Tab or ConsoleKey.Z	=> 조작키.확인,
+				ConsoleKey.Escape															=> 조작키.메뉴,
+				ConsoleKey.X																=> 조작키.취소,
+				_ => 조작키._지정되지않은키 //예외를 처리하기 위한 값!
+				//무시 => 알빠임 연산자
+			};
+		}
+
+
+		//변할 수 있는 것이 있다!
+		//어떨 때에는 이름, 어떨 때에는 클래스
+		//변수 Variable => 뭘 써야 하는지는 알아야 함!
+		// f(x)    = x * 2 + 3
+		// f(1923) = 1923 * 2 + 3 = 3849 
+		// f() = ??
+		// 정보입력(인포)
+		//					class에 넣었던 변수		  : 멤버변수 (Field)
+		//					함수의 괄호에 넣어주는 변수 : 매개변수 (Parameter)
+		//						=> 함수의 내용을 일부 치환해주기 위해 존재!
+		//							이 함수의 내부에서만 사용할 수 있어요!
+		//정보입력의 결과물은 내가 보내줄게!
+		//밖에서 알아서 써! => 함수를 발동하고 나면 결과물의 종류를 알려주기!
+		//입력된 문장을 결과물로 내줄 거임 => string
+		//결과물로 "돌려준다" return 반환값!
+		//가죽 호랑이()
+		//이름 인간()
+		static string? 정보입력(string 질문내용)
+		{
+			노랑();
+			//f(x, z) = x + 2 * z + 3
+			//Append		: 글에 덧붙이다
+			//Concatenate	: 연결하다
+			//string.Concat(질문내용, " : ")
+			//함수니까 ㅎㅎ
+			//사용하고 있는 모든 기능은 f(x) = x + 1 의 형태를 취한다!
+			Console.Write(질문내용 + " : ");
+			입력창색깔();
+			//정보입력을 통해서 어디로 정보를 내보내주는가? 라고 하는 걸
+			//딱 정할 수가 없다!
+			//결과물도 목적지가 "변할 수 있다"
+			//목적지를 제가 미리 적을 수 없으면 어떻게 해야 할까?
+			//몬스터 때리는 기능을 만든다면 => 특정 몬스터를 대상으로 제작할 수는 X
+			//2026년 12월 15일 3시 12분 28초에 마을 앞에 소환된 슬라임을 때리는 기능
+			//게임을 만들면서 -> 섭종하는 타이밍까지 알아야 함 => 예언자예요?
+			//잠깐동안 얘를 저장해놓을 공간이 필요해요!
+			//				변수
+			//변수는 기본적으로 { 안에 } 본인의 영토에서만 살아갈 수 있어요!
+			//이 밖으로 못나가요!
+			//이 친구가 영생을 살면 문제가 뭘까 => 다른 데에서 입력한 내용도 영생
+			//									입력할 때마다 계속 늘어나요
+			//지구가 더 이상 버티지 못할 거임 => 메모리 부족 사태 => 새 컴퓨터를 못사요 ㅜ
+			//        V 이 친구는 어디 안에서만 살아갈 수 있을까?
+			string? 입력한내용;
+			입력한내용 = Console.ReadLine();
+			색깔초기화();
+			//계산이 끝났는데 뭐.. 더 잴 필요 있나요?
+			//리턴을 하는 것 = 여기서 함수를 끝내겠다!
+			//					답안을 입력하는 상황!
+			return 입력한내용; //리턴을 하는 타이밍 = 계산이 끝나서 이거 받아!
+		}
+
+		//					앞쪽에 자주 바꿀 거 => 뒤쪽에는 일반적으로 계속 똑같이 쓸 거
+		//								중요한 거
+		//			반짝한줄(글자, 숫자, 숫자)
+		static void 반짝한줄(string sentence, int selectedNumber, int highlightNumber)
+		{
+			// if(조건) 내용
+			// else         : if말고 다른 거
+			//   선택된 숫자와      빛나는 숫자가 동일하면 빛나게
+			if (selectedNumber == highlightNumber) 선택색깔();
+			else								   색깔초기화();
+			Console.WriteLine(sentence);
+			색깔초기화();
+		}
+
+		static void 색깔초기화()
+		{
+			Console.ResetColor();
+		}
+
+		static void 입력창색깔()
+		{
+			Console.BackgroundColor = ConsoleColor.White;
+			Console.ForegroundColor = ConsoleColor.Black;
+		}
+
+		static void 선택색깔()
+		{
+			Console.BackgroundColor = ConsoleColor.White;
+			Console.ForegroundColor = ConsoleColor.Magenta;
+		}
+
+		static void 녹색()
+		{
+			Console.ForegroundColor = ConsoleColor.DarkGreen;
+		}
+		static void 노랑()
+		{
+			Console.ForegroundColor = ConsoleColor.Yellow;
+		}
+		static void 빨강()
+		{
+			Console.ForegroundColor = ConsoleColor.DarkRed;
+		}
+		static void 파랑()
+		{
+			Console.ForegroundColor = ConsoleColor.Blue;
+		}
+	}
 }
-    
-
