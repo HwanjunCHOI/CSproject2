@@ -41,9 +41,9 @@ namespace CSProject2
 			Console.WriteLine("==============================");
 			노랑();
 			//한 줄 : Line => 없애보기!
-			Console.Write	 ("         MY ");
+			Console.Write("         MY ");
 			빨강();
-			Console.Write	 ("FIRST ");
+			Console.Write("FIRST ");
 			파랑();
 			Console.WriteLine("GAME        ");
 			녹색();
@@ -54,10 +54,28 @@ namespace CSProject2
 			// Il|: IlIlIll1
 			// ㅇoO0
 			// 이런 거 전부 구분해주는 폰트 : Consolas
-			// 
-			int select = 1;
-
-
+			int select = 0;
+			타이틀입력(select);
+			타이틀입력(select);
+			타이틀입력(select);
+			타이틀입력(select);
+			타이틀입력(select);
+			타이틀입력(select);
+						
+			//Script : 대본 (콤푸타)
+			//만들고 있는 친구의 기준으로 생각하기!
+			//WriteLine : 한줄 쓰기 (컴퓨터가)
+			//ReadLine : 한줄 읽기 (컴퓨터가)
+			//컴퓨터는 "사용자가 쓴 글"을 읽는 거니까!
+			//내가 쓴 글은 언제나 존재하는가? 언제 썼지?
+			//ReadLine에 도착하면 => 글을 쓸 수 있도록 컴퓨터가 입력 권한을 준다!
+			//버그
+			//~~했어야 했는데 ~~됐어 => 논리 오류 => 컴퓨터는 알바임?
+			//버그가 나서 게임이 컴파일이 안됨 => 빨간 줄 => 구문 오류 => Syntax Error
+			//												문제일까? => 요즘은 다 찾아줌
+			//결과물을 안 받는다고 문제가 생기지는.. 애매함
+			//구문 오류는 X
+			//논리 오류는 가능성 있음
 			//					escape sequence (그냥 글자가 아님!)
 			//					\n : New Line (엔터)
 			//					\b : Backspace (하나 지우기)
@@ -75,26 +93,24 @@ namespace CSProject2
 			// 작다			미만		A < B	<
 			// 같지 않다				A ≠ B	!=
 			// not equal			not		!
-			반짝한줄("[          시작하기          ]", select, 0);
-			반짝한줄("[          환경설정          ]", select, 1);
-			반짝한줄("[          게임종료          ]", select, 2);
 
-			//Script : 대본 (콤푸타)
-			//만들고 있는 친구의 기준으로 생각하기!
-			//WriteLine : 한줄 쓰기 (컴퓨터가)
-			//ReadLine : 한줄 읽기 (컴퓨터가)
-			//컴퓨터는 "사용자가 쓴 글"을 읽는 거니까!
-			//내가 쓴 글은 언제나 존재하는가? 언제 썼지?
-			//ReadLine에 도착하면 => 글을 쓸 수 있도록 컴퓨터가 입력 권한을 준다!
-			//버그
-			//~~했어야 했는데 ~~됐어 => 논리 오류 => 컴퓨터는 알바임?
-			//버그가 나서 게임이 컴파일이 안됨 => 빨간 줄 => 구문 오류 => Syntax Error
-			//												문제일까? => 요즘은 다 찾아줌
-			//결과물을 안 받는다고 문제가 생기지는.. 애매함
-			//구문 오류는 X
-			//논리 오류는 가능성 있음
-			인풋키보드();
-			이름   = 정보입력("당신의 이름을 입력해주세요");
+
+
+
+			//둘 중에 더 큰거    => 최대값() Max()
+			//13 27 = 27
+			//7  2  = 7
+
+			//둘 중에 더 작은 거 => 최솟값() Min()
+			//-27 -15 = -27
+			//9999 9999 = 9999
+
+			//숫자가 계속 내려간다고 했을 때!
+			//select가 영원히 내려간다고 생각해보세요!
+			//Max(A,B)나 Min(A,B)을 가지고 0보다 밑으로 내려가지 않게 하는 방법이 존재합니다!
+
+			//정보 입력이라고 하는 곳에서는 이름에 들어갈 수 있도록 string을 받았어요!
+			이름 = 정보입력("당신의 이름을 입력해주세요");
 			클래스 = 정보입력("당신은 어떤 클래스인가요");
 
 			//프로그래머들은요 같은 작업이 2번 이상 반복되면 경기를 일으키고 실신을 함
@@ -125,7 +141,7 @@ namespace CSProject2
 			_방향키개수,
 
 			_시스템키시작 = 1000, //enum은 숫자를 할당하는 거니까 여러분들이 직접 쓸 수도 있어요!
-			확인, 취소, 
+			확인, 취소,
 			메뉴,
 			_시스템키끝,
 			_시스템키개수 = _시스템키끝 - _시스템키시작 - 1, // 그냥 얘네들 전부 숫자니까 계산도 돼요!
@@ -134,7 +150,7 @@ namespace CSProject2
 		//키를 눌렀을 때에 모든 키를 다 쓸 수 있는 건 아니고!
 		//정해져 있는 키 중에 하나를 누를 거죠!
 		//키를 받아서 구분해보기!
-		static void 인풋키보드()
+		static 조작키 인풋키보드()
 		{
 			ConsoleKeyInfo 입력한키;
 			입력한키 = Console.ReadKey();
@@ -184,21 +200,23 @@ namespace CSProject2
 			//	case ConsoleKey.X:
 			//		결과 = 조작키.취소;
 			//		break;
-			//}
+			//
 
 			결과 = (입력한키.Key) switch
 			{
 				//				  또는!
-				ConsoleKey.UpArrow or ConsoleKey.W											=> 조작키.상,
-				ConsoleKey.DownArrow or ConsoleKey.S										=> 조작키.하,
-				ConsoleKey.LeftArrow or ConsoleKey.A										=> 조작키.좌,
-				ConsoleKey.RightArrow or ConsoleKey.D										=> 조작키.우,
-				ConsoleKey.Enter or ConsoleKey.Spacebar or ConsoleKey.Tab or ConsoleKey.Z	=> 조작키.확인,
-				ConsoleKey.Escape															=> 조작키.메뉴,
-				ConsoleKey.X																=> 조작키.취소,
+				ConsoleKey.UpArrow or ConsoleKey.W => 조작키.상,
+				ConsoleKey.DownArrow or ConsoleKey.S => 조작키.하,
+				ConsoleKey.LeftArrow or ConsoleKey.A => 조작키.좌,
+				ConsoleKey.RightArrow or ConsoleKey.D => 조작키.우,
+				ConsoleKey.Enter or ConsoleKey.Spacebar or ConsoleKey.Tab or ConsoleKey.Z => 조작키.확인,
+				ConsoleKey.Escape => 조작키.메뉴,
+				ConsoleKey.X => 조작키.취소,
 				_ => 조작키._지정되지않은키 //예외를 처리하기 위한 값!
-				//무시 => 알빠임 연산자
+								  //무시 => 알빠임 연산자
 			};
+
+			return 결과;
 		}
 
 
@@ -263,7 +281,7 @@ namespace CSProject2
 			// else         : if말고 다른 거
 			//   선택된 숫자와      빛나는 숫자가 동일하면 빛나게
 			if (selectedNumber == highlightNumber) 선택색깔();
-			else								   색깔초기화();
+			else 색깔초기화();
 			Console.WriteLine(sentence);
 			색깔초기화();
 		}
@@ -301,5 +319,45 @@ namespace CSProject2
 		{
 			Console.ForegroundColor = ConsoleColor.Blue;
 		}
+	    // f(x) = x + 1
+		// f(1) = 1 + 1 = 2
+		// 매개변수에다가 무언가를 넣으면 원본이 들어가는 것은 아니다.
+		// int a = 3;
+		// int b = a;
+
+		// b++;
+		// 이 때의 b의 값은? 4
+		// 이 때의 a의 값은? 3
+		// 이 친구가 "참조"였으면 좋겠다
+		//          Reference
+		//                    원본을 그대로 가져가! => 이 안쪽에서 select를 바꾸면 원본도 바뀐다!
+		static void 타이틀입력(ref int select)
+		{
+			
+			반짝한줄("[          시작하기          ]", select, 0);
+			반짝한줄("[          환경설정          ]", select, 1);
+			반짝한줄("[          게임종료          ]", select, 2);
+
+			//void : 공허
+			//string? : 한줄이 있을지도?
+			조작키 입력된키;
+			//키보드에서는 뭐가 나오는지 어떻게 정해야 하고? 이걸 어떻게 저장할 것인지!
+			입력된키 = 인풋키보드();
+
+			//입력된 키에 의해서 다른 행동을 할 수 있는 방법!
+			switch (입력된키)
+			{
+				case 조작키.상:
+
+					select = Math.Max(select - 1, 0);
+					break;
+				case 조작키.하:
+					select = Math.Min(select + 1, 2);
+					break;
+				default:
+					break;
+			}
+		}
 	}
 }
+
